@@ -12,3 +12,4 @@ stage:
 3. `redis01.<stage>`
 4. `app01.<stage>` and `db01.<stage>` require one another so they must be
    launched at the same time
+5. `lb01.<stage>`
