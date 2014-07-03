@@ -3,7 +3,9 @@ Launching instances
 
 ### Get Chef running on a freshly launched machine
 
-`knife bootstrap -X ubuntu --sudo -E <environment> -d rubygems-trusty -N <hostname>.<stage>.rubygems.org <IP address>`
+1. `knife bootstrap -X ubuntu --sudo -d rubygems-trusty -N <hostname>.<stage>.rubygems.org <IP address>`
+2. `rake refresh_vaults`
+3. SSH onto the node as ubuntu and run `chef-client -E <environment> -r 'role[<role>]'`
 
 ### Launch order
 
