@@ -1,6 +1,10 @@
 Launching instances
 ====================
 
+### Get Chef running on a freshly launched machine
+
+`knife bootstrap -X ubuntu --sudo -E <environment> -d rubygems-trusty -N <hostname>.<stage>.rubygems.org <IP address>`
+
 ### Launch order
 
 There are interdependencies between instances when using Chef's `search()`
