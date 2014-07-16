@@ -6,4 +6,4 @@ Previous iterations of the infrastructure allowed direct ssh access to the app s
 4. Install gem dependencies: `bundle install --local --path vendor/bundle`
 5. Run the capistrano deploy task: `bundle exec cap staging deploy` or `bundle exec cap production deploy`
 
-On future deploys, you will only need to `git pull` the latest code, and run the capistrano task.
+On future deploys, you will only need to `git pull` the latest code, bundle install, and run the capistrano task.
