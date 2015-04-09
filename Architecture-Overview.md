@@ -9,21 +9,22 @@ RubyGems.org machines are separated into three environments, and are represented
 * staging
 * production
 
-Staging and production are replicas of one another, with some minor differences in the certificates they utilize. Common contains two nodes, `monitoring01` and `repo01`, which are both shared infrastructure between staging and production.
+Staging and production are replicas of one another, with some minor differences in the certificates they utilize. Common contains any nodes which share infrastructure between staging and production.
 
 ### Machine types
 
 * app - rails application nodes
 * bastion - SSH jump-host host nodes
-* cache - memcached nodes
 * database - postgresql database nodes
+* redis - redis datastore nodes
 * lb - nginx load balancer nodes
 * monitoring - sensu nodes
-* redis - redis statistics nodes
+* bot - hubot node
+* log - logging infrastructure nodes
 
 ### DNS
 
-All nodes have a DNS entry automatically configured by Chef during their initial provisioning. DNS entries are setup using the following scheme: `<hostname>.<environment>.rubygems.org`. For example, the production redis node's FQDN is `redis01.production.rubygems.org`.
+All nodes have a DNS entry automatically configured by Chef during provisioning. DNS entries are setup using the following scheme: `<hostname>.<environment>.rubygems.org`. For example, the production redis node's FQDN is `redis01.production.rubygems.org`.
 
 ### Security groups
 
