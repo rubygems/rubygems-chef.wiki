@@ -1,12 +1,12 @@
-## Chatops deploys (Hubot)
+## Shipit deploys
 
-Our primary method of deploying the RubyGems.org application is via hubot, our chat bot. This is preferred because it requires no ssh access, no manual commands, and is visible to everyone in slack.
+Our primary method of deploying the RubyGems.org application is via shipit, our deploy service. This is preferred because it requires no ssh access, no manual commands, and is visible to everyone on the team.
 
-To deploy to production, simply say `hubot deploy production`. Hubot will deploy and let you know when it's done.
+To deploy to production, simply go to https://shipit.rubygems.org/rubygems/rubygems.org/production and choose which commit to deploy. You can watch the deploy log and shipit will announce the deploy in slack as well.
 
 To deploy to staging, you have a few options.
-* You can deploy the master branch with `hubot deploy staging`.
-* You can deploy any other branch with `hubot deploy some_feature_branch to staging`
+* You can deploy the master branch with shipit.
+* You can deploy any other branch manually, following the instructions below.
 
 ## Manual deploys
 
