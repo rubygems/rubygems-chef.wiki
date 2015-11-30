@@ -34,3 +34,7 @@ Detailed:
 | /api/v1/activity/just_updated.json            |    1339 |          162.000 |     0 |     0 |  1339 |     0 |
 | /api/v1/activity/latest.json                  |    1691 |          162.000 |     0 |     0 |  1691 |     0 |
 ```
+
+Now we need to block the offending IP. Usually we don't need to block long-term but we need to get the platform stable again.
+
+Add a line to `/etc/nginx/blacklist.conf` like this: `deny 1.2.3.4;`. Then reload nginx: `sudo service nginx reload`.
