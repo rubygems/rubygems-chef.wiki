@@ -6,6 +6,18 @@ So now we need to figure out what is causing the extra traffic. On the load bala
 
 We first run `sudo ngxtop top remote_addr` to view the top list of incoming IPs. If there is a rouge user we will usually see it jump to the top after a few seconds.
 
+```
+running for 16 seconds, 8287 records processed: 514.70 req/sec
+
+top remote_addr
+| remote_addr    |   count |
+|----------------+---------|
+| 1.2.3.4        |    1536 |
+| 5.6.7.8        |     334 |
+| 5.6.7.1        |     258 |
+| 5.6.7.2        |     139 |
+```
+
 Then we run `sudo ngxtop -i 'remote_addr=="1.2.3.4"'` (filling in the IP we found) to see what requests this user is hitting. It's usually pretty clear that they are either hitting the same url repeatedly or a series of urls to scrape data.
 
 ```
