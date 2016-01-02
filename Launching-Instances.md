@@ -1,6 +1,10 @@
 Launching instances
 ====================
 
+### Define and launch instances
+
+We use terraform to define and launch all our instances. Terraform does not bootstrap chef, due to our vault process. Once you have launched an instance with `terraform apply` you can bootstrap with the following steps.
+
 ### Get Chef running on a freshly launched machine
 
 1. `knife bootstrap -x ubuntu --sudo -t rubygems-trusty -N <hostname>.<stage>.rubygems.org <IP address>`
