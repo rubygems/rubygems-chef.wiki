@@ -19,3 +19,11 @@ Previous iterations of the infrastructure allowed direct ssh access to the app s
 5. Run the capistrano deploy task: `bundle exec cap staging deploy` or `bundle exec cap production deploy`
 
 On future deploys, you will only need to `git pull` the latest code, bundle install, and run the capistrano task.
+
+## Pushing a gem to staging
+
+```
+gem build some.gemspec
+gem push some-1.0.0.gem --host https://staging.rubygems.org
+gem list some --clear-sources -raVs https://staging.rubygems.org
+```
