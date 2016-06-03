@@ -7,9 +7,7 @@ We use terraform to define and launch all our instances. Terraform does not boot
 
 ### Get Chef running on a freshly launched machine
 
-1. `knife bootstrap -x ubuntu --sudo -t rubygems-trusty -N <hostname>.<stage>.rubygems.org <IP address>`
-2. `rake refresh_vaults`
-3. SSH onto the node as ubuntu and run `sudo chef-client -E <environment> -r 'role[<role>]'`
+`knife bootstrap -x ubuntu --sudo -E <environment> -r 'role[<role>]' -N <hostname>.<stage>.rubygems.org <IP address>`
 
 ### Launch order
 
