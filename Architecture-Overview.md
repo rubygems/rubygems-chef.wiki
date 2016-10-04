@@ -9,18 +9,16 @@ RubyGems.org machines are separated into three environments, and are represented
 * staging
 * production
 
-Staging and production are replicas of one another, with some minor differences in the certificates they utilize. Common contains any nodes which share infrastructure between staging and production.
+Staging and production are replicas of one another, with some minor differences in the certificates and secrets they utilize. Common contains any nodes which share infrastructure between staging and production.
 
 ### Machine types
 
 * app - rails application nodes
-* bastion - SSH jump-host host nodes
 * database - postgresql database nodes
-* redis - redis datastore nodes
 * lb - nginx load balancer nodes
-* monitoring - sensu nodes
-* bot - hubot node
-* log - logging infrastructure nodes
+* monitoring - sensu
+* deploy - shipit
+* chef
 
 ### DNS
 
@@ -29,5 +27,3 @@ All nodes have a DNS entry automatically configured by Chef during provisioning.
 ### Security groups
 
 The common, staging, and production environments each utilize their own per-type security groups. They're currently setup using this scheme: `rubygems-<environment>-type`. The production redis node(s) therefore are in a security group called `rubygems-production-redis`. Each environment also has a security group called `rubygems-<environment>-all`, which all nodes should be part of. That security group is used to allow access for things like SSH which are not specific to a role.
-
-Staging and production each have their own bastion host, which has two-factor authentication enabled using [duo security](https://duosecurity.com). SSH is not exposed to `0.0.0.0/0` on any hosts exception the bastions. Machines in the `common` environment are accessible from either bastion host, while it's only possible to SSH access staging or production machines is limited to their respective bastions.
