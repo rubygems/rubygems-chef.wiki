@@ -55,6 +55,11 @@ EOF
 Then add this to your shell initialization file:
 `export KUBECONFIG=$KUBECONFIG:~/.kube/rubygems.config`
 
+## 5. Test
+
+You can confirm everything works:
+
+`kubectl get deploy -n rubygems-staging --context rubygems`
 
 ***
 
