@@ -10,7 +10,7 @@ You will need to have the AWS cli installed. You will need to have a profile nam
 
 You can confirm with `aws sts get-caller-identity --profile rubygems`
 
-## 3. Install `aws-iam-authenticator`
+## 3. Install aws-iam-authenticator
 
 Follow the instructions here: https://docs.aws.amazon.com/eks/latest/userguide/install-aws-iam-authenticator.html
 
@@ -58,4 +58,4 @@ Then add this to your shell initialization file:
 
 ***
 
-If you need more help, you can reference the [full AWS instructions](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html).
+If you need more help, you can reference the [full AWS instructions](https://docs.aws.amazon.com/eks/latest/userguide/managing-auth.html).
