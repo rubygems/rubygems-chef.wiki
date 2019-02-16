@@ -2,7 +2,7 @@ We use several internal and third-party services to monitor RubyGems.org:
 
 ## Datadog
 
-Datadog aggregates all our server and application metrics. Each server runs the datadog agent which reports basic server metrics to the Datadog service. The agent is also a statsd server that collects custom application metrics and forwards them to Datadog.
+Datadog aggregates all our server and application metrics. Each node runs the datadog agent (as a Kubernetes DaemonSet) which reports basic server metrics to the Datadog service. The agent is also a statsd server that collects custom application metrics and forwards them to Datadog. We also send all our logs to Datadog.
 
 There are several dashboards we have created that are useful for monitoring and debugging:
 
@@ -14,7 +14,7 @@ There are several dashboards we have created that are useful for monitoring and 
 
 ## Sensu
 
-Sensu is our primary on site monitoring solution. We have a sensu server (`monitoring01.common.rubygems.org`) which coordinates and aggregates the various checks. The sensu client is installed on each node and reports back to the sensu server.
+Sensu is our legacy on site monitoring solution for the old Chef managed instances. We have a sensu server (`monitoring01.common.rubygems.org`) which coordinates and aggregates the various checks. The sensu client is installed on each legacy server and reports back to the sensu server.
 
 The server also hosts the uchiwa dashboard for admins to view the status of our infrastructure.
 
@@ -26,7 +26,7 @@ We use pingdom to monitor several endpoints, but primarily `https://rubygems.org
 
 ## New Relic
 
-We use New Relic to monitor Rails application performance. We actually don't use this much, but I'm sure we could find some areas to improve.
+We use New Relic to monitor Rails application performance.
 
 https://rpm.newrelic.com/accounts/12126/applications
 
@@ -40,4 +40,4 @@ https://www.runscope.com/radar/eoz88v09qfqx
 
 We use PagerDuty to schedule our on-call rotation and deliver alerts to the proper person.
 
-https://bundler.pagerduty.com
+https://rubygems.pagerduty.com
