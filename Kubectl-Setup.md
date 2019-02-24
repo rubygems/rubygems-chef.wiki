@@ -12,7 +12,9 @@ You can confirm with `aws sts get-caller-identity --profile rubygems`
 
 ## 3. Install aws-iam-authenticator
 
-Follow the instructions here: https://docs.aws.amazon.com/eks/latest/userguide/install-aws-iam-authenticator.html
+On macOS, the simplest option is probably `brew install aws-iam-authenticator`. You can check the install by running `aws-iam-authenticator help`.
+
+Amazon also provides install instructions: https://docs.aws.amazon.com/eks/latest/userguide/install-aws-iam-authenticator.html
 
 ## 4. Setup kubeconfig
 
