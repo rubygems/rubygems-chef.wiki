@@ -1,6 +1,6 @@
 ## Shipit deploys
 
-Our primary method of deploying the RubyGems.org application is via shipit, our deploy service. This is preferred because it requires no ssh access, no kubectl access, no manual commands, and is visible to everyone on the team.
+Our primary method of deploying the RubyGems.org application is via [shipit](https://shipit.rubygems.org), our deploy service. This is an instance of the open source [shipit](https://github.com/Shopify/shipit-engine) tool. This is preferred because it requires no ssh access, no kubectl access, no manual commands, and is visible to everyone on the team.
 
 ### Staging deploys
 
@@ -14,7 +14,7 @@ Once you are ready to deploy, go to https://shipit.rubygems.org/rubygems/rubygem
 
 ## Manual deploys
 
-TODO: write instructions for manual kubernetes deploy
+TODO: write instructions for manual Kubernetes deploy
 
 ## Pushing a gem to staging
 
