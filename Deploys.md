@@ -14,7 +14,12 @@ Once you are ready to deploy, go to https://shipit.rubygems.org/rubygems/rubygem
 
 ## Manual deploys
 
-TODO: write instructions for manual Kubernetes deploy
+From the repo directory:
+```
+export REVISION=$(curl http://staging.rubygems.org/internal/revision)
+export ENVIRONMENT=staging
+kubernetes-deploy rubygems-$ENVIRONMENT rubygems --template-dir config/deploy/$ENVIRONMENT --bindings=environment=$ENVIRONMENT
+```
 
 ## Pushing a gem to staging
 
